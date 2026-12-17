@@ -3,7 +3,7 @@
 - Tipo: directo.
 - Fecha y hora: 17/12/2026; C01–C06 a las 13:09, C01–C12 a las 13:18 (hora local).
 - Laboratorio y objetivo: Lab 01 · Contrato y contexto. Completar `GetReviewStatus` con las reglas explícitas del contrato.
-- Commit o diff: sobre `2a2a472` (rama `lab1`), sin commit todavía. Diff de código: `App/src/CustomerFollowUpMgt.Codeunit.al`, procedimiento `GetReviewStatus` (+7/−2 líneas).
+- Commit o diff: sobre `2a2a472` (rama `lab1`), commit de cierre `d0b9d4a`. Diff de código: `App/src/CustomerFollowUpMgt.Codeunit.al`, procedimiento `GetReviewStatus` (+7/−2 líneas).
 - Contrato utilizado: `contract.es.md` (contrato docente v1) y `cases.csv`.
 - Harness y destino de sesión: Claude Code (extensión de VS Code) con el plugin ALDC 1.1.10 y aldc-verify 1.0.1. Todo el laboratorio se hace con Claude Code.
 - Modelo: Claude Opus 5.5.
@@ -18,6 +18,9 @@
 | Herramienta invocada y retorno | `tools/Test-Lab01.ps1`: todo PRESENTE salvo `aldc.yaml` (FALTA, viene del preflight). `tools/Prepare-Lab01.ps1`: 6 primitivas copiadas. `aldc-verify` (L1 y L2): App y Test con 0 errores y 0 warnings del compilador. | La primera compilación devolvió `tool-failure` (alc necesitaba .NET 10). Se instaló .NET Runtime 10.0.16 y se repitió. Los warnings de analizador (AA0215×6, AA0073×1) son del starter y ninguno está en el código cambiado. |
 | Cambio realizado | `GetReviewStatus`: `0D` → Unscheduled; menor que la referencia → Overdue; igual → DueToday; mayor → Scheduled. Se conservan `CheckRequiredDate(AsOfDate)` y `CheckOptionalDate(NextReviewDate)`. | `MarkReviewed`, los tests, `cases.csv` y los ficheros gestionados por ALDC no se tocan. El participante cambió además `id`, `name` y `publisher` en los dos `app.json`, de forma coherente, para tener su propia identidad en la sandbox. |
 | Comprobación ejecutada | El participante ejecutó C01–C06 y después C01–C12 con Publish & Run en Test Explorer. El log confirma la publicación de `Laberit Sistemas, S.L._Lab1-Test_1.0.0.0.app`. | El nombre "October Workshops Follow-up Tests" del log y de Test Results lo pone la extensión AL de VS Code a partir de la identidad anterior. Extension Management confirma que lo instalado es Lab1 / Lab1-Test. |
+
+| Paso 5: archivos presentes | `git diff 2a2a472 d0b9d4a`: no hay `.github/copilot-instructions.md` en el repo y no se ha tocado; `CLAUDE.md` solo tiene el bloque ALDC que añadió la inicialización. Existen `.claude/rules/workshop-al.md` (`paths: **/*.al`) y `.claude/rules/workshop-project.md` (sin `paths`, se carga siempre). | Es el equivalente en Claude Code de `.github/instructions/workshop-*.instructions.md`. Que estén presentes no prueba que se apliquen. |
+| Paso 5: contexto aplicado | Pendiente de una sesión nueva. En la sesión de cierre, el harness ya lista la skill `review-date-rules` y el comando `/review-followup`. El subagente `followup-reviewer` todavía no aparece, porque los agentes se cargan al abrir la sesión. | Hay que comprobarlo en la sesión nueva (ver Siguiente acción). |
 
 ### Casos
 
