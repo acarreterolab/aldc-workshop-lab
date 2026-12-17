@@ -20,7 +20,7 @@
 | Comprobación ejecutada | El participante ejecutó C01–C06 y después C01–C12 con Publish & Run en Test Explorer. El log confirma la publicación de `Laberit Sistemas, S.L._Lab1-Test_1.0.0.0.app`. | El nombre "October Workshops Follow-up Tests" del log y de Test Results lo pone la extensión AL de VS Code a partir de la identidad anterior. Extension Management confirma que lo instalado es Lab1 / Lab1-Test. |
 
 | Paso 5: archivos presentes | `git diff 2a2a472 d0b9d4a`: no hay `.github/copilot-instructions.md` en el repo y no se ha tocado; `CLAUDE.md` solo tiene el bloque ALDC que añadió la inicialización. Existen `.claude/rules/workshop-al.md` (`paths: **/*.al`) y `.claude/rules/workshop-project.md` (sin `paths`, se carga siempre). | Es el equivalente en Claude Code de `.github/instructions/workshop-*.instructions.md`. Que estén presentes no prueba que se apliquen. |
-| Paso 5: contexto aplicado | Pendiente de una sesión nueva. En la sesión de cierre, el harness ya lista la skill `review-date-rules` y el comando `/review-followup`. El subagente `followup-reviewer` todavía no aparece, porque los agentes se cargan al abrir la sesión. | Hay que comprobarlo en la sesión nueva (ver Siguiente acción). |
+| Paso 5: contexto aplicado | Sesión nueva, panel *Instructions* (`/memory`) al empezar: `./CLAUDE.md` (Project instructions) y `.claude/rules/workshop-project.md`. No aparece ninguna de las 11 reglas con `paths:` (`workshop-al.md`, `al-*.md`, `laberit-convenciones.md`). En la sesión de cierre, el harness registró el subagente `followup-reviewer` con las herramientas Read, Grep, Glob y Skill, la skill `review-date-rules` y el comando `/review-followup`. `/agents` ya no existe en esta versión de Claude Code. Tras pedir que leyera `App/src/CustomerFollowUpMgt.Codeunit.al`, el agente dijo tener cargadas, entre otras, `al-performance`, `al-security`, `laberit-convenciones` y `workshop-al` ("al leer el `.al`"). Dijo que no se cargaron `al-agent-toolkit` ni `al-testing`. El panel *Instructions* siguió mostrando solo `CLAUDE.md` y `workshop-project.md`. | Al empezar solo se aplica lo que no tiene `paths:`. Las reglas con ruta entran al tocar un fichero que coincide, y no entran las que no coinciden, como se esperaba. Límites: la carga de las reglas con ruta solo consta por lo que dice el agente (el panel lista lo que se carga al arrancar, no lo que entra después), la captura solo muestra parte de la tabla y no se ejecutó el ALDC Doctor. El agente señaló, sin cambiar nada, `Label` sin `Comment` y un `Error('Workshop action pending implementation.')` literal. Vienen del starter y quedan fuera del Lab 01 (el segundo desaparece con `MarkReviewed` en el Lab 05). |
 
 ### Casos
 
@@ -45,10 +45,11 @@ El resultado de C01–C12 es 10/12, el que espera la guía. C02, C03 y C04 falla
 
 El agente compiló con aldc-verify, pero no ejecutó ningún test. Todas las ejecuciones las hizo el participante en la sandbox. La compilación y los analizadores no dicen nada sobre las reglas de negocio; eso lo cubren los tests anteriores.
 
-Sin ejecutar: la comprobación funcional en Customer Card (WorkDate desde la interfaz) y el paso 5 del lab (inspeccionar en una sesión nueva qué instrucciones se aplican de verdad en una tarea AL).
+El paso 5 se hizo en una sesión nueva: ver las filas "Paso 5" de la tabla de observación.
+
+Sin ejecutar: la comprobación funcional en Customer Card (WorkDate desde la interfaz) y el ALDC Doctor.
 
 ## Siguiente acción
 
-- Participante: hacer el paso 5 del lab en una sesión nueva (comprobar que se cargan `.claude/rules/workshop-*.md`, la skill `review-date-rules`, el subagente `followup-reviewer` y `/review-followup`).
 - El commit «docs: cerrar Lab 01» incluye el cambio de código, los `app.json` con la identidad del participante, la inicialización de ALDC (`.claude/rules/`, `.claude/plans/memory.md`, `CLAUDE.md`), las primitivas del taller en `.claude/` y esta nota. Quedan fuera los `launch.json` y `rad.json` locales y el borrado de los `launch.json.example`.
 - Lab 05: implementar `MarkReviewed` para cerrar C11 y C12.
