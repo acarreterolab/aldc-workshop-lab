@@ -1,5 +1,5 @@
 {
-  "publisher": "Roberto Corella and Javier Armesto",
+  "publisher": "Laberit Sistemas, S.L.",
   "version": "1.0.0.0",
   "platform": "28.0.0.0",
   "application": "28.0.0.0",
@@ -7,8 +7,8 @@
   "features": [
     "NoImplicitWith"
   ],
-  "id": "bb8bcc8a-e3cc-4702-a09f-28260c831332",
-  "name": "October Workshops Follow-up Tests",
+  "id": "ae71daab-d56a-4be1-9a69-acc49f278780",
+  "name": "Lab1-Test",
   "idRanges": [
     {
       "from": 71300,
@@ -17,9 +17,9 @@
   ],
   "dependencies": [
     {
-      "id": "ec07de92-03fa-4cef-8fe7-62b970059c02",
-      "name": "October Workshops Customer Follow-up",
-      "publisher": "Roberto Corella and Javier Armesto",
+      "id": "6dd2e4be-5681-4ffb-a77d-9b1f3d1ce1d4",
+      "name": "Lab1",
+      "publisher": "Laberit Sistemas, S.L.",
       "version": "1.0.0.0"
     }
   ]
